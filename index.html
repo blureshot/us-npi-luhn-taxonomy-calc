@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>NPI number validator (offline): Luhn check digit, batch CSV, Type 1 and Type 2</title>
+<meta name="description" content="Check US National Provider Identifiers offline: 10 digits, Luhn check digit with the CMS 80840 prefix, check digit generator for 9 digits, batch CSV check with duplicates, Type 1 Individual and Type 2 Organization reference, taxonomy code format.">
+<link rel="canonical" href="https://blureshot.github.io/us-npi-luhn-taxonomy-calc/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230b6bcb'/%3E%3Cpath d='M6.5 3h3v3.5H13v3H9.5V13h-3V9.5H3v-3h3.5z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>NPI number validator</h1>
+  <p class="lead">Check the format of US National Provider Identifiers the way CMS defines it: 10 digits, the last one a Luhn check digit computed with the prefix <code>80840</code>. A valid result means the number is well formed, not that it was issued or is active. Nothing leaves your browser.</p>
+</header>
+<main class="grid">
+  <section class="card">
+    <h2>One NPI</h2>
+    <label>NPI<input id="one" inputmode="numeric" value="1234567893"></label>
+    <p class="big" id="verdict">-</p>
+    <dl class="kv" id="steps"></dl>
+  </section>
+  <section class="card">
+    <h2>Check digit from 9 digits</h2>
+    <label>First 9 digits<input id="nine" inputmode="numeric" value="123456789"></label>
+    <p class="big" id="cd">-</p>
+    <p class="msg">Steps: double every second digit from the right (starting with the rightmost of the 9), subtract 9 from results above 9, add everything plus 24 (the share of the 80840 prefix). The check digit brings the total up to the next multiple of 10.</p>
+  </section>
+  <section class="card wide">
+    <h2>Batch check (CSV or one NPI per line)</h2>
+    <label>CSV with an <code>npi</code> column, optional <code>entity_type</code> and <code>taxonomy_code</code><textarea id="list" spellcheck="false"></textarea></label>
+    <p id="sum" class="msg"></p>
+    <table id="tbl"><thead><tr><th>Line</th><th>NPI</th><th>Result</th><th>Notes</th></tr></thead><tbody></tbody></table>
+    <p><button id="dl" type="button">Download result CSV</button> <button id="ex" type="button">Load example</button></p>
+    <p class="msg">The example numbers are made up test values with a correct check digit, not real providers.</p>
+  </section>
+  <section class="card wide">
+    <h2>Entity types and taxonomy codes</h2>
+    <table id="types"><thead><tr><th>Type</th><th>Who</th><th>Rule</th></tr></thead><tbody></tbody></table>
+    <p class="msg">The number itself does not tell the type: Type 1 and Type 2 NPIs both start with 1 or 2. The type is a field of the NPPES record.</p>
+    <table id="tax"><thead><tr><th>Taxonomy code</th><th>Usual type</th><th>Description</th></tr></thead><tbody></tbody></table>
+    <p class="msg">A few common NUCC Health Care Provider Taxonomy codes. The full NUCC code set has several hundred. Format: 10 characters, letters and digits, ending in X.</p>
+  </section>
+</main>
+<footer>
+  <p>MIT licensed, source on <a href="https://github.com/blureshot/us-npi-luhn-taxonomy-calc">GitHub</a>. Command line version: <code>npi-calc</code>. Need the provider behind a number, its taxonomy, addresses and status from the NPPES data? <a href="https://npipulse.com/?utm_source=github&amp;utm_campaign=npi-luhn-calc" rel="noopener">NPIPulse</a> looks it up.</p>
+</footer>
+<script src="src/npi.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

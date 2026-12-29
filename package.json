@@ -1,0 +1,11 @@
+{
+  "name": "us-npi-luhn-taxonomy-calc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline US NPI validator: 10-digit format and Luhn check digit with the CMS 80840 prefix, check digit generator, batch CSV check with duplicates, Type 1 / Type 2 entity reference and taxonomy code format. Browser page and Node CLI, no dependencies, no network.",
+  "license": "MIT",
+  "bin": { "npi-calc": "bin/npi-calc.js" },
+  "main": "src/npi.js",
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test test/*.test.js", "start": "node bin/npi-calc.js 1234567893" }
+}
